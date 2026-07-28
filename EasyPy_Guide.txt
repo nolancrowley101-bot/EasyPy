@@ -1,0 +1,59 @@
+EASYPY: A COMPLETE GUIDE
+
+EasyPy is a tiny, easy-to-read language you can write instead of Python. It was built as a practical shortcut: instead of remembering Python details like print(), the equals sign for assignment, colons and def for functions, you write short, plain-English commands like "say", "set...to", and "make", and a translator turns them into real, working Python code. Nothing about the output is fake or simplified -- the Python EasyPy produces is exactly what you'd get typing it by hand, so anything you build with EasyPy can be run, saved, shared, or even edited directly as a normal .py file afterward. EasyPy only simplifies the handful of statement keywords that trip beginners up most; the actual math, comparisons, and logic underneath are ordinary Python, so what you learn here transfers directly if you ever move on to writing Python itself.
+
+To use EasyPy, open the app at easypy\easypy_app.py (double-click it, or run "python easypy_app.py" from a terminal in that folder). The window has two big text boxes side by side. You type your EasyPy code into the left box. Clicking "Translate" reads your code and shows the generated Python in the right box, so you can always see exactly what your EasyPy turned into. Clicking "Run" translates your code and then actually executes the generated Python, showing whatever it prints in the console pane along the bottom of the window. There are also "Open..." and "Save..." buttons for loading or saving .epy files (EasyPy's file extension). If you prefer the command line, running "python easypy_translator.py yourfile.epy" writes out "yourfile.py" right next to it.
+
+The most basic command is "say", which prints something to the screen -- it's simply EasyPy's word for Python's print(). For example, say "Hello, world!" becomes print("Hello, world!"), and running it shows Hello, world! in the console. You can say a plain piece of text in quotes, or say a variable's value directly, like say score, without any quotes needed.
+
+To store a value, use "set <name> to <value>". For example, set score to 0 becomes score = 0. Once a variable is set, you can use it anywhere afterward, including in more "set" lines, like set score to score + 5, which takes the current value of score, adds 5, and stores the result back into score. Variable names can be anything you like as long as they're a single word made of letters, numbers, and underscores, such as score, total_points, or age.
+
+Math and comparisons in EasyPy are written exactly like ordinary Python, so there is nothing extra to memorize: addition, subtraction, multiplication, and division use + - * /, and comparisons use > < >= <= == and !=. For example, set total to price * quantity multiplies two variables together, and if age >= 18: compares a variable to a number. Because these are untouched Python expressions, anything you already know about how math and comparisons work in Python (or most other languages) applies directly here.
+
+Decisions are made with "if", "else if", and "else", each ending in a colon, with the lines that should happen inside them indented underneath. For example:
+    set age to 10
+    if age > 12:
+        say "Teenager"
+    else if age > 0:
+        say "Kid"
+    else:
+        say "Not born yet?"
+This checks age against 12 first; if that's false it checks whether age is greater than 0; if that's also false it falls through to the "else" case. Just like in EasyPage, indentation is not optional decoration -- it's how EasyPy knows which lines belong inside the if, else-if, or else block, so keep it consistent (four spaces is a good habit) every time you write a block.
+
+Repetition is handled two ways: "repeat <number> times:" for running a block a fixed number of times, and "repeat while <condition>:" for running a block for as long as a condition stays true. For example, repeat 3 times: followed by an indented line runs that line three times in a row, while repeat while count < 5: keeps running its indented lines over and over until count is no longer less than 5. As with "if", everything that should happen inside the loop must be indented underneath the "repeat" line.
+
+Here is a complete example that combines "set" and "repeat" -- a small score counter:
+    set score to 0
+    repeat 3 times:
+        set score to score + 3
+    say score
+Walking through it: score starts at 0, then the indented line runs three times, adding 3 to score each time, so score becomes 3, then 6, then 9. After the loop finishes, say score prints the final result: 9. It's worth typing this exact example into the app yourself and clicking "Run" to watch it happen.
+
+That score-counter example is also a good one to look at closely, because a very easy mistake to make while typing it is accidentally doubling a word, like writing set set score to 0 instead of set score to 0. If you do, EasyPy won't guess what you meant -- it will stop and tell you exactly which line confused it: Line 1: I don't understand "set set score to 0". This is by design: rather than silently producing broken or unexpected Python, EasyPy always points you straight at the exact line that needs fixing, so the fix is almost always as simple as rereading that one line carefully and removing whatever extra word, missing quote, or missing colon caused the problem.
+
+Beyond simple statements, EasyPy lets you package up a block of reusable code as a function using "make", and run it later using "call". A function is defined with make <name>: or, if it needs input values, make <name> with <param1>, <param2>:, with its body indented underneath just like an if or a repeat block. For example:
+    make greet with name:
+        say "Hello, " + name + "!"
+    call greet with "Sam"
+This defines a function called greet that takes one input called name, and then calls it with the value "Sam", printing Hello, Sam!. If a function needs to hand a value back to whatever called it, rather than just printing something, use "give back <value>" -- EasyPy's word for Python's return -- for example give back score at the end of a function that calculates a score, so that the result can be stored in a variable elsewhere: set final to call some_function.
+
+EasyPy also understands comments and blank lines exactly the way you'd expect: any line starting with a "#" symbol is a note to yourself that gets carried straight through and ignored by Python, and blank lines can be used freely to visually separate parts of your program without affecting how it runs. For example:
+    # This program counts up by threes
+    set score to 0
+
+    repeat 3 times:
+        set score to score + 3
+    say score
+The comment line and the blank line before "repeat" don't change the output at all -- score still ends up as 9 -- they're purely there to make the code easier for a human to read later.
+
+Putting several ideas together, here is a slightly bigger program using a function, a loop, and a decision all at once:
+    make double with n:
+        give back n * 2
+
+    set total to 0
+    repeat 4 times:
+        set total to call double with 5
+        say total
+    if total > 8:
+        say "That's a big total!"
+This defines a function that doubles whatever number it's given, uses a loop to call it repeatedly and print the result each time, and finishes with a decision that reacts to the final value. As you get comfortable with "say", "set", "if", "repeat", "make", and "give back", the best way to keep learning is to experiment directly in the app: change a number, add another "say" line, or introduce a new variable, click "Translate" to see the real Python it produces, and click "Run" to see it actually execute.
